@@ -4,12 +4,12 @@ import re
 import typing as t
 from importlib.util import find_spec
 
-__all__ = ['LinearSegmentedColormap', 'ListedColormap', 'register_cmap']
+__all__ = ['Colormap', 'LinearSegmentedColormap', 'ListedColormap', 'register_cmap']
 
 
 if find_spec("matplotlib") or t.TYPE_CHECKING:
     import matplotlib as mpl
-    from matplotlib.colors import LinearSegmentedColormap, ListedColormap
+    from matplotlib.colors import Colormap, LinearSegmentedColormap, ListedColormap
 
     MPL_VERSION = tuple(map(int, re.findall(r"\d+", mpl.__version__)[:3]))
 
@@ -23,6 +23,9 @@ if find_spec("matplotlib") or t.TYPE_CHECKING:
         from matplotlib.cm import register_cmap  # type: ignore
 else:
     MPL_VERSION = (0, 0, 0)
+    class Colormap:
+        pass
+
     class LinearSegmentedColormap:
         def __init__(self, name: str, segmentdata: dict[str, t.Any], N: int = 256, gamma: float = 1.0) -> None: ...
         @staticmethod

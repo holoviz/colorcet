@@ -49,6 +49,7 @@ from typing import Any
 
 from .__version import __version__  # noqa: F401
 from ._dependencies import LinearSegmentedColormap, ListedColormap, register_cmap
+from ._rescale import rescale_cmap as rescale_cmap
 
 
 class AttrODict(OrderedDict): # type: ignore[type-arg]
